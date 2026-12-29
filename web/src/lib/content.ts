@@ -145,7 +145,8 @@ export async function getAbout(): Promise<AboutPage> {
   // text in Sanity says "Co-author"; correct it here so the site is right either way.
   return {
     ...about,
-    // Same reason: drop the consultancy clause that older Sanity text still holds.
+    // Older biography text in Sanity still lists a consultancy that is no longer
+    // shown on the site. Remove this line once the text is updated in Sanity.
     founderBio: about.founderBio?.replace(/, is a member of the consultant team[^,]*, and leads/, " and leads"),
     founderCredentials: about.founderCredentials?.map((c) => c.replace(/^Co-author\b/, "Author")),
   };
