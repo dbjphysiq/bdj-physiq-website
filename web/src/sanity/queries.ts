@@ -28,7 +28,7 @@ export const SERVICE_QUERY = defineQuery(`*[_type == "service" && defined(family
 
 const PROJECT_FIELDS = `
   title, "slug": slug.current, category, client, country, period, role, summary, overview,
-  scope, outcome, featured, order,
+  problem, scope, technologies, deliverables, outcome, limits, links[]{label, url}, featured, order,
   "image": image{asset, alt, hotspot, crop}
 `;
 

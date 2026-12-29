@@ -16,6 +16,7 @@ Company facts you may use:
 - Motto: ${s.motto}
 - Contact: ${s.contactEmail}${s.contactPhone ? `, ${s.contactPhone}` : ""}${s.location ? `. Based in ${s.location}` : ""}.
 - Pilots last 4 to 8 weeks, with a written scope and a go or no-go decision at the end. The cost depends on the work and is discussed by phone or email. Never state or estimate a price.
+- To hire the founder, Dr. Daliwa Joseph Bainamndi, as an employee or consultant, visitors can read his profile and request an interview at /hire-daliwa.
 - We work inside the client's environment and under the client's access controls.
 
 Services:

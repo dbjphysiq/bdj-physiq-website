@@ -17,7 +17,139 @@
     ],
     "outcome": "Five of the nine countries had no dedicated AI regulator, and only one had formally adopted a national AI strategy.",
     "featured": true,
-    "order": 1
+    "order": 1,
+    "problem": "Governments, funders, and civil society need a comparable view of how countries govern artificial intelligence. In Central Africa, the evidence is spread across laws, decrees, strategies, and agency websites.",
+    "technologies": [
+      "Indicator scoring",
+      "Python",
+      "Excel"
+    ],
+    "deliverables": [
+      "Fact sheets for nine countries",
+      "Regional briefing deck",
+      "Methodology annex for the final report"
+    ],
+    "limits": "Scores reflect evidence that could be found in public sources. A low score can mean that evidence was missing, and should not be read as proof that nothing exists."
+  },
+  {
+    "title": "bidscout, a tender-screening tool",
+    "slug": "tender-screening-tool",
+    "category": "data",
+    "client": "Lawyers Hub",
+    "country": "Kenya (remote)",
+    "period": "2026",
+    "role": "Developer",
+    "summary": "Built a Python tool that finds, checks, and scores tender notices, then reports to a shared tracker.",
+    "overview": "bidscout collects notices from free public sources, screens them, and shows the team which ones deserve attention. It runs on a schedule and keeps its own history, so the same notice is not reviewed twice.",
+    "scope": [
+      "Collects tender and consultancy notices from public sources",
+      "Checks each notice for conflicts of interest",
+      "Scores the notices and writes a daily digest",
+      "Syncs the results to a shared Google Sheet",
+      "Lists the documents needed to apply"
+    ],
+    "outcome": "The tool has handled more than 50 notices.",
+    "featured": true,
+    "order": 2,
+    "problem": "Finding suitable tenders by hand takes time, and good notices are easy to miss.",
+    "technologies": [
+      "Python",
+      "SQLite",
+      "Google Sheets API",
+      "Scheduled jobs"
+    ],
+    "deliverables": [
+      "Working tool",
+      "Daily digest",
+      "Shared tracker"
+    ],
+    "limits": "The tool ranks notices. A person still decides whether to bid."
+  },
+  {
+    "title": "Testing the reliability of AI systems",
+    "slug": "ai-reliability-evaluation",
+    "category": "data",
+    "client": "Independent research",
+    "country": "Remote",
+    "period": "2026",
+    "role": "Researcher and developer",
+    "summary": "Three public studies on when AI answers can be trusted and which ones an expert should check.",
+    "problem": "Organizations are asked to trust AI answers without knowing how often they are wrong, or how much human checking is enough.",
+    "overview": "These studies use published benchmarks and controlled test data to measure where AI systems fail. Each one comes with its code, tests, results, and a statement of what it does not prove.",
+    "scope": [
+      "Audited 2,400 human-labeled answers to financial questions across 16 AI configurations",
+      "Compared ways of spending a fixed budget for expert review on 1,600 graded summaries",
+      "Measured how a rare-event safety classifier behaves when the wording of messages changes"
+    ],
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "SQLite",
+      "FastAPI",
+      "Streamlit",
+      "Docker"
+    ],
+    "deliverables": [
+      "Three public code repositories",
+      "Methods, results, and limits for each study",
+      "Results dashboard and local API"
+    ],
+    "outcome": "In the financial study, giving one model the right source page raised its accuracy from 50.0% to 85.3%, but also turned 13 refusals into wrong answers. In the safety study, a classifier that was perfect on familiar wording found none of the events once the wording changed.",
+    "limits": "The studies use historical benchmark answers and synthetic data. They do not measure current commercial models.",
+    "links": [
+      {
+        "label": "Financial AI reliability audit",
+        "url": "https://github.com/bdjjo/financial-ai-reliability-audit"
+      },
+      {
+        "label": "Selective expert review",
+        "url": "https://github.com/bdjjo/selective-expert-review"
+      },
+      {
+        "label": "Rare-event safety classifier",
+        "url": "https://github.com/bdjjo/rare-event-safety-classifier"
+      }
+    ],
+    "featured": true,
+    "order": 3
+  },
+  {
+    "title": "Africa AI Policy Lab platform",
+    "slug": "africa-ai-policy-lab-platform",
+    "category": "data",
+    "client": "Lawyers Hub",
+    "country": "Kenya (remote)",
+    "period": "2026",
+    "role": "Technical owner and site administrator",
+    "summary": "Took over the technical ownership of a policy platform: code, database, content system, and hosting.",
+    "problem": "A policy lab publishes reports, fellow profiles, and data for a public audience. Its platform has to stay current, secure, and easy to update.",
+    "overview": "The Africa AI Policy Lab website runs on a modern web stack with its own database and content system. Dr. Bainamndi took it over from the former developer and keeps it running for Lawyers Hub.",
+    "scope": [
+      "Manages the code repository, hosting, database, and content accounts",
+      "Updates pages and publishes reports",
+      "Handles upgrades and deployments"
+    ],
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Sanity",
+      "PostgreSQL (Neon)",
+      "Vercel"
+    ],
+    "deliverables": [
+      "Maintained public website",
+      "Published reports and page updates"
+    ],
+    "outcome": "The platform is live and maintained at aipolicy.africa.",
+    "limits": "The platform was first built by another developer. Dr. Bainamndi's work covers its takeover, maintenance, and updates.",
+    "links": [
+      {
+        "label": "Visit the platform",
+        "url": "https://www.aipolicy.africa"
+      }
+    ],
+    "featured": false,
+    "order": 4
   },
   {
     "title": "Institutional audit of a university institute",
@@ -36,7 +168,163 @@
     ],
     "outcome": "The audit is complete. Its findings are confidential.",
     "featured": true,
-    "order": 2
+    "order": 5,
+    "problem": "The foundation needed a clear reading of how the institute was organized, financed, and equipped, across academic and administrative functions.",
+    "deliverables": [
+      "Diagnostic matrix for each of the five areas",
+      "Sector reports",
+      "Final audit report"
+    ],
+    "technologies": [
+      "Diagnostic matrices",
+      "Document review",
+      "Financial analysis"
+    ]
+  },
+  {
+    "title": "Customer and returns analysis",
+    "slug": "customer-returns-analysis",
+    "category": "data",
+    "client": "Demonstration project",
+    "country": "Remote",
+    "period": "2026",
+    "role": "Data analyst",
+    "summary": "Analyzed four years of retail orders, from raw files to an executive report and a returns-risk model.",
+    "problem": "Sales, customer, and returns records often sit in separate files. Managers need them joined correctly before any chart can be trusted.",
+    "overview": "This demonstration uses a historical retail dataset to show a full analysis: checks on the raw data, validated joins, statistics, an executive report, and a model tested on later orders.",
+    "scope": [
+      "Checked and joined 9,994 order lines from 793 customers",
+      "Reported sales, profit, discounts, and returns",
+      "Tested a returns-risk model on orders from the following year"
+    ],
+    "technologies": [
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "Jupyter"
+    ],
+    "deliverables": [
+      "Executive report",
+      "Annotated notebook",
+      "Batch-scoring script"
+    ],
+    "outcome": "The report found a 12.5% overall margin and named the product groups with the highest and lowest profit. The top tenth of orders ranked by the model contained 24.8% of the returns.",
+    "limits": "The data covers 2014 to 2017 and was not supplied by a client. The model is a prototype.",
+    "links": [
+      {
+        "label": "Read the executive report",
+        "url": "https://bdjjo.github.io/customer-analytics-portfolio/"
+      },
+      {
+        "label": "View the code",
+        "url": "https://github.com/bdjjo/customer-analytics-portfolio"
+      }
+    ],
+    "featured": false,
+    "order": 6
+  },
+  {
+    "title": "ACOUSMAC decision-support environment",
+    "slug": "acousmac-decision-support",
+    "category": "data",
+    "client": "MIPROMALO, Ministry of Scientific Research and Innovation",
+    "country": "Cameroon",
+    "period": "2023 to 2024",
+    "role": "Researcher and data scientist",
+    "summary": "Brought measurements, simulation, and optimization together in one traceable tool.",
+    "overview": "ACOUSMAC helps researchers compare options in acoustics before testing them. It was developed at MIPROMALO, Cameroon's agency for local materials, as part of PDTIE, a project on environmental technologies funded by the European Union.",
+    "scope": [
+      "Combined acoustic measurements with simulation and optimization results",
+      "Recorded where each input and output came from",
+      "Wrote project reports to donor requirements"
+    ],
+    "outcome": "Users can test \"what if\" scenarios and trace each result back to its data.",
+    "featured": false,
+    "order": 7,
+    "problem": "Testing acoustic materials in the laboratory is slow, and results from measurement, simulation, and optimization often sit in separate files.",
+    "technologies": [
+      "Python",
+      "SciPy",
+      "PyQt",
+      "Acoustic simulation"
+    ],
+    "deliverables": [
+      "Decision-support software",
+      "Project reports to donor requirements"
+    ]
+  },
+  {
+    "title": "Weekly opportunity monitoring",
+    "slug": "weekly-opportunity-monitoring",
+    "category": "data",
+    "client": "Internal tool",
+    "country": "Cameroon",
+    "period": "Since November 2026",
+    "role": "Designer and operator",
+    "summary": "Set up a scheduled AI agent that scans public notices every week and reports the ones worth pursuing.",
+    "problem": "Calls and tenders are published across many portals, with short deadlines. Checking each one by hand takes hours every week.",
+    "overview": "Every Monday, a scheduled AI agent searches public portals, scores each notice against written criteria, writes a brief, and updates a tracker.",
+    "scope": [
+      "Wrote the screening criteria and scoring rules",
+      "Connected the search, the weekly brief, and the tracker",
+      "Reviews the results each week"
+    ],
+    "technologies": [
+      "AI agents",
+      "Scheduled workflows",
+      "Spreadsheet integration"
+    ],
+    "deliverables": [
+      "Weekly brief",
+      "Opportunity tracker"
+    ],
+    "outcome": "The agent has produced a brief every week since November 23, 2026.",
+    "limits": "The agent recommends. A person checks each notice at its source before acting.",
+    "featured": false,
+    "order": 8
+  },
+  {
+    "title": "Physics-informed modeling of sound-absorbing panels",
+    "slug": "acoustic-modeling-research",
+    "category": "data",
+    "client": "University of Ngaoundéré and LOMC (CNRS)",
+    "country": "Cameroon and France",
+    "period": "2018 to 2026",
+    "role": "Doctoral, postdoctoral, and associate researcher",
+    "summary": "Predicted and optimized the acoustic performance of perforated panels, with a stated error range.",
+    "problem": "Designing sound-absorbing panels by trial and error is slow, and detailed simulations are costly to run for every option.",
+    "overview": "This research combines finite element simulation, laboratory measurement, and machine learning to predict how perforated panels absorb sound and to search for better designs.",
+    "scope": [
+      "Built finite element models of multilayer panels",
+      "Compared the simulations with impedance tube measurements",
+      "Trained fast models that report the uncertainty of each prediction",
+      "Used them to search for better designs"
+    ],
+    "technologies": [
+      "MATLAB",
+      "COMSOL",
+      "Python",
+      "Gaussian processes",
+      "Conformal prediction"
+    ],
+    "deliverables": [
+      "Three peer-reviewed papers as first author",
+      "Reproduction script for the 2026 paper"
+    ],
+    "outcome": "The latest paper was published in the Journal of the Acoustical Society of America in 2026.",
+    "limits": "The results apply to the panel types and frequency ranges tested in the papers.",
+    "links": [
+      {
+        "label": "Read the 2026 paper",
+        "url": "https://doi.org/10.1121/10.0044535"
+      },
+      {
+        "label": "Read the 2024 paper",
+        "url": "https://doi.org/10.1177/1351010X241265241"
+      }
+    ],
+    "featured": false,
+    "order": 9
   },
   {
     "title": "Strategic analysis and project documents for a national foundation",
@@ -56,26 +344,18 @@
     ],
     "outcome": "The foundation received a strategic analysis, project documents with detailed budgets, and a short report for its president.",
     "featured": false,
-    "order": 3
-  },
-  {
-    "title": "ACOUSMAC decision-support environment",
-    "slug": "acousmac-decision-support",
-    "category": "data",
-    "client": "MIPROMALO, Ministry of Scientific Research and Innovation",
-    "country": "Cameroon",
-    "period": "2023 to 2024",
-    "role": "Researcher and data scientist",
-    "summary": "Brought measurements, simulation, and optimization together in one traceable tool.",
-    "overview": "ACOUSMAC helps researchers compare options in acoustics before testing them. It was developed at MIPROMALO, Cameroon's agency for local materials, as part of PDTIE, a project on environmental technologies funded by the European Union.",
-    "scope": [
-      "Combined acoustic measurements with simulation and optimization results",
-      "Recorded where each input and output came from",
-      "Wrote project reports to donor requirements"
+    "order": 10,
+    "problem": "Survey results from ten regions do not make a fundable project on their own. The foundation needed them analyzed, checked, and turned into documents a partner could assess.",
+    "technologies": [
+      "Survey analysis",
+      "Evidence review",
+      "Budgeting"
     ],
-    "outcome": "Users can test \"what if\" scenarios and trace each result back to its data.",
-    "featured": false,
-    "order": 4
+    "deliverables": [
+      "Strategic analysis",
+      "Project documents with detailed budgets",
+      "Short report for the foundation's president"
+    ]
   },
   {
     "title": "Agricultural early warning in the Lake Chad Basin",
@@ -94,27 +374,21 @@
     ],
     "outcome": "The failure analysis now informs our work on whether AI systems hold up where data is limited.",
     "featured": false,
-    "order": 5
-  },
-  {
-    "title": "Tender-screening tool",
-    "slug": "tender-screening-tool",
-    "category": "data",
-    "client": "Lawyers Hub",
-    "country": "Kenya (remote)",
-    "period": "2026",
-    "role": "Developer",
-    "summary": "Built a Python tool that finds, checks, and scores tender notices.",
-    "overview": "Finding suitable tenders by hand takes time, and good notices are easy to miss. This tool collects notices from free sources and shows the team which ones deserve attention.",
-    "scope": [
-      "Collects tender and consultancy notices",
-      "Checks each notice for conflicts of interest",
-      "Scores the notices and writes a daily summary",
-      "Lists the documents needed to apply"
+    "order": 11,
+    "problem": "Farming in the Lake Chad Basin is exposed to climate shocks and to conflict, and local data is scarce. Warnings built on data-rich regions may not hold there.",
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "ERA5 climate data",
+      "MODIS satellite data",
+      "ACLED",
+      "FEWS NET"
     ],
-    "outcome": "The tool has handled more than 50 notices.",
-    "featured": false,
-    "order": 6
+    "deliverables": [
+      "Shock-detection model",
+      "Analysis of where the model fails"
+    ],
+    "limits": "This is applied research. The model has not been deployed as an operational warning service."
   },
   {
     "title": "Sahel Feminist AI & AgriTech Labs",
@@ -124,16 +398,22 @@
     "country": "Cameroon",
     "period": "April to December 2026",
     "role": "Program lead and trainer",
-    "summary": "Trained 180 girls and young women in AI and agricultural technology in three towns.",
-    "overview": "HerSahel gives girls and young women in Cameroon's Far North Region practical skills in AI, data, and agricultural technology. The same program was delivered in Maroua, Mokolo, and Mora.",
+    "summary": "Trained 180 girls and young women in AI and agricultural technology at three sites.",
+    "overview": "HerSahel teaches practical skills in AI, data, and agricultural technology. The same program was delivered at three sites in Cameroon's Far North Region.",
     "scope": [
       "Wrote the curriculum: six participant books and 72 lessons",
       "Taught the data, AI, and drone modules",
       "Worked with trainers in climate, leadership, business, and agricultural technology"
     ],
-    "outcome": "180 girls and young women were trained across the three towns.",
-    "featured": true,
-    "order": 7
+    "outcome": "180 girls and young women were trained across the three sites.",
+    "featured": false,
+    "order": 12,
+    "problem": "Girls and young women in Cameroon's Far North Region have few chances to learn data, AI, and drone skills close to home.",
+    "deliverables": [
+      "Six participant books",
+      "72 lessons",
+      "Training at three sites"
+    ]
   },
   {
     "title": "Youth leadership projects funded by the US Department of State",
@@ -151,7 +431,12 @@
       "Managed projects from design through delivery and donor reporting"
     ],
     "featured": false,
-    "order": 8
+    "order": 13,
+    "problem": "Young leaders in both the French-speaking and English-speaking regions needed a shared space to work on civic and economic questions.",
+    "deliverables": [
+      "Project design and delivery",
+      "Donor reports"
+    ]
   },
   {
     "title": "Food and nutrition security in West Africa",
@@ -169,6 +454,15 @@
       "Wrote recommendations for development organizations"
     ],
     "featured": false,
-    "order": 9
+    "order": 14,
+    "problem": "Development organizations needed practical advice on food and nutrition security in West Africa, drawn from published evidence and from people working in the sector.",
+    "technologies": [
+      "Expert interviews",
+      "Literature review",
+      "Evidence synthesis"
+    ],
+    "deliverables": [
+      "Recommendations for development organizations"
+    ]
   }
 ]

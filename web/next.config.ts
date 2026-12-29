@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       { source: "/services/calibrated-surrogate-models", destination: "/calibrated-surrogates", permanent: true },
       { source: "/services/governed-operations-copilots", destination: "/services", permanent: true },
       { source: "/services/physiq-accelerators", destination: "/services", permanent: true },
+      { source: "/services/packaging-compliance-data-engine", destination: "/services", permanent: true },
+      { source: "/projects", destination: "/our-work", permanent: true },
+      { source: "/projects/:slug", destination: "/our-work/:slug", permanent: true },
       { source: "/services/ai-solutions-software", destination: "/services", permanent: true },
     ];
   },

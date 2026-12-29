@@ -24,8 +24,16 @@ export const project = defineType({
     defineField({ name: "role", title: "Your role", type: "string", validation: (r) => r.required() }),
     defineField({ name: "summary", title: "One-sentence summary", type: "text", rows: 2, validation: (r) => r.required().max(140) }),
     defineField({ name: "overview", title: "Project overview", type: "text", rows: 5, description: "Two or three sentences: who needed the work and why.", validation: (r) => r.required() }),
+    defineField({ name: "problem", title: "The problem", type: "text", rows: 3, description: "What was wrong or missing before the work started." }),
     defineField({ name: "scope", title: "Scope of work", type: "array", of: [{ type: "string" }], description: "Three to five things you did." }),
+    defineField({ name: "technologies", title: "Tools and methods", type: "array", of: [{ type: "string" }] }),
+    defineField({ name: "deliverables", type: "array", of: [{ type: "string" }], description: "What the client received." }),
     defineField({ name: "outcome", title: "Result", type: "text", rows: 3, description: "What came out of it. Leave out anything confidential." }),
+    defineField({ name: "limits", title: "Limits", type: "text", rows: 2, description: "What the work does not cover or prove." }),
+    defineField({
+      name: "links", title: "Links", type: "array", description: "Public pages, papers or code the client allows you to share.",
+      of: [{ type: "object", name: "projectLink", fields: [defineField({ name: "label", type: "string" }), defineField({ name: "url", type: "url" })] }],
+    }),
     defineField({
       name: "image", title: "Photo", type: "image", options: { hotspot: true },
       description: "Only use photos you own, with the agreement of the people shown.",

@@ -4,7 +4,7 @@ import { allow, clientIp, hashIp } from "@/lib/guard";
 
 export const runtime = "nodejs";
 
-type Body = { name?: unknown; email?: unknown; organisation?: unknown; language?: unknown; message?: unknown; website?: unknown };
+type Body = { name?: unknown; email?: unknown; organisation?: unknown; language?: unknown; topic?: unknown; message?: unknown; website?: unknown };
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -45,9 +45,11 @@ export async function POST(req: Request) {
   const email = str(body.email, 200);
   const organisation = str(body.organisation, 160);
   const language = str(body.language, 20);
-  const message = str(body.message, 4000);
+  const topic = str(body.topic, 60);
+  const text = str(body.message, 4000);
+  const message = topic ? `[${topic}] ${text}` : text;
 
-  if (!name || !EMAIL.test(email) || message.length < 10) {
+  if (!name || !EMAIL.test(email) || text.length < 10) {
     return NextResponse.json({ error: "Please enter your name, a valid email and a message of at least 10 characters." }, { status: 400 });
   }
 

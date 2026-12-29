@@ -2,6 +2,7 @@ import "server-only";
 import type { PortableTextBlock } from "next-sanity";
 import projectSeed from "@/content/projects.json";
 import seed from "@/content/seed-content.json";
+import { WITHDRAWN_SERVICES } from "@/lib/site";
 import { sanityFetch } from "@/sanity/fetch";
 import { isSanityConfigured } from "@/sanity/env";
 import {
@@ -17,6 +18,7 @@ import {
 
 // ---------- Types (mirror the Sanity schemas in /studio/schemaTypes) ----------
 export type Link = { label: string; href: string };
+export type WebLink = { label: string; url: string };
 export type TitleText = { title: string; text: string };
 export type Stat = { value: string; caption: string; sourceLabel?: string; sourceUrl?: string };
 export type Source = { label: string; url: string };
@@ -97,8 +99,13 @@ export type Project = {
   role: string;
   summary: string;
   overview: string;
+  problem?: string | null;
   scope?: string[];
+  technologies?: string[] | null;
+  deliverables?: string[] | null;
   outcome?: string | null;
+  limits?: string | null;
+  links?: WebLink[] | null;
   featured?: boolean;
   order: number;
   image?: SanityImage | null;
@@ -135,7 +142,15 @@ const fallbackProjects = projectSeed as unknown as Project[];
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   const data = await sanityFetch<SiteSettings>({ query: SITE_SETTINGS_QUERY, tags: [tags.settings] });
-  return data ?? fallback.siteSettings;
+  // The company's positioning lives in code (see src/content/copy.ts) so that the
+  // homepage, page titles and search descriptions always change together.
+  return {
+    ...(data ?? fallback.siteSettings),
+    tagline: "Data engineering, analytics, and artificial intelligence",
+    location: "Cameroon",
+    seoDescription:
+      "DBJ PhysIQ Technologies is a founder-led consultancy in Cameroon. We build data systems, automate workflows, improve reporting, and implement AI, in English and French.",
+  };
 }
 
 export async function getAbout(): Promise<AboutPage> {
@@ -145,6 +160,9 @@ export async function getAbout(): Promise<AboutPage> {
   // text in Sanity says "Co-author"; correct it here so the site is right either way.
   return {
     ...about,
+    intro:
+      "DBJ PhysIQ Technologies is a founder-led data and AI consultancy based in Cameroon. We work with companies, public institutions, and development organizations, in English and French.",
+    outlook: about.outlook?.map((o) => ({ ...o, text: o.text.replace(/, EU AI Act evidence, and packaging compliance data/, " and EU AI Act evidence") })),
     // Older biography text in Sanity still lists a consultancy that is no longer
     // shown on the site. Remove this line once the text is updated in Sanity.
     founderBio: about.founderBio?.replace(/, is a member of the consultant team[^,]*, and leads/, " and leads"),
@@ -154,10 +172,12 @@ export async function getAbout(): Promise<AboutPage> {
 
 export async function getServices(): Promise<Service[]> {
   const data = await sanityFetch<Service[]>({ query: SERVICES_QUERY, tags: [tags.services] });
-  return data && data.length ? data : fallback.services;
+  const services = data && data.length ? data : fallback.services;
+  return services.filter((s) => !WITHDRAWN_SERVICES.includes(s.slug));
 }
 
 export async function getService(slug: string): Promise<Service | null> {
+  if (WITHDRAWN_SERVICES.includes(slug)) return null;
   const data = await sanityFetch<Service>({
     query: SERVICE_QUERY,
     params: { slug },
@@ -166,7 +186,7 @@ export async function getService(slug: string): Promise<Service | null> {
   if (data) return data;
   // Once Sanity is connected, a slug that is not in Sanity is a 404
   // (unless the dataset has no services yet).
-  if (isSanityConfigured && (await getServices()) !== fallback.services) return null;
+  if (isSanityConfigured && !(await getServices()).some((s) => s.slug === slug)) return null;
   return fallback.services.find((s) => s.slug === slug) ?? null;
 }
 

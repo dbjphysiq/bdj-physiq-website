@@ -3,13 +3,19 @@
  * uncertainty range (amber band) widens with the forecast horizon.
  * Pure SVG, transparent background, designed to sit on a dark card.
  */
-export function UncertaintyChart() {
+const LABELS = {
+  en: { now: "NOW", measured: "MEASURED", forecast: "FORECAST ± RANGE", title: "Forecast with a stated uncertainty range" },
+  fr: { now: "AUJOURD'HUI", measured: "MESURES", forecast: "PRÉVISION ± MARGE", title: "Prévision avec une marge d'incertitude" },
+};
+
+export function UncertaintyChart({ lang = "en" }: { lang?: "en" | "fr" }) {
+  const t = LABELS[lang];
   const measured: [number, number][] = [
     [24, 196], [54, 184], [84, 199], [114, 186], [144, 175], [174, 170], [204, 161], [234, 156],
   ];
   return (
     <svg viewBox="0 0 480 280" role="img" aria-labelledby="chart-title chart-desc" className="h-auto w-full overflow-visible">
-      <title id="chart-title">Forecast with a stated uncertainty range</title>
+      <title id="chart-title">{t.title}</title>
       <desc id="chart-desc">
         Measured points on the left up to now, then a dashed forecast line to the right inside an amber band
         that shows the stated uncertainty range, widening further into the future.
@@ -40,7 +46,7 @@ export function UncertaintyChart() {
       {/* Now marker */}
       <line x1="240" x2="240" y1="30" y2="252" stroke="#ffffff" strokeOpacity="0.32" strokeDasharray="3 5" />
       <rect x="216" y="14" width="48" height="20" rx="10" fill="#ffffff" fillOpacity="0.08" stroke="#ffffff" strokeOpacity="0.18" />
-      <text x="240" y="28" textAnchor="middle" fill="#e6eef8" fontSize="10.5" letterSpacing="1.5" className="font-mono">NOW</text>
+      <text x="240" y="28" textAnchor="middle" fill="#e6eef8" fontSize="10.5" letterSpacing="1.5" className="font-mono">{t.now}</text>
 
       {/* Forecast and its uncertainty range */}
       <path d="M240 152 C 300 124, 360 98, 456 72 L 456 214 C 360 188, 300 174, 240 160 Z" fill="url(#uc-band)" />
@@ -53,8 +59,8 @@ export function UncertaintyChart() {
       ))}
 
       {/* Labels */}
-      <text x="24" y="276" fill="#8bb9f2" fontSize="10.5" letterSpacing="1.4" className="font-mono">MEASURED</text>
-      <text x="456" y="276" textAnchor="end" fill="#eda100" fontSize="10.5" letterSpacing="1.4" className="font-mono">FORECAST ± RANGE</text>
+      <text x="24" y="276" fill="#8bb9f2" fontSize="10.5" letterSpacing="1.4" className="font-mono">{t.measured}</text>
+      <text x="456" y="276" textAnchor="end" fill="#eda100" fontSize="10.5" letterSpacing="1.4" className="font-mono">{t.forecast}</text>
     </svg>
   );
 }

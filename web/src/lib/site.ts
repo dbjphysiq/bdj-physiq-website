@@ -16,18 +16,6 @@ export const PILOT = {
   cost: "Discussed with you by phone or email, and agreed before work begins",
 };
 
-/**
- * The founder's training and research affiliations. Shown as plain text,
- * never as logos, and labelled as the founder's background so no reader
- * mistakes them for clients.
- */
-export const AFFILIATIONS = [
-  { name: "Fulbright", detail: "Scholar Researcher, University of Missouri" },
-  { name: "Chevening", detail: "MSc AI & Data Science, University of Hull" },
-  { name: "CNRS", detail: "Associate Researcher, LOMC, Le Havre" },
-  { name: "J. Acoust. Soc. Am.", detail: "Peer-reviewed publication, 2026" },
-];
-
 /** The peer-reviewed paper behind the method. */
 export const PAPER = {
   title:
@@ -36,9 +24,6 @@ export const PAPER = {
   citation: "J. Acoust. Soc. Am. 160, 1001–1010 (2026)",
   doi: "10.1121/10.0044535",
 };
-
-/** West Africa Time (UTC+1, no daylight saving) against client time zones. */
-export const HOURS_LINE = "English and French · hours overlap US Eastern and European time";
 
 /* ───────────── Service structure and page copy ───────────── */
 
@@ -51,65 +36,32 @@ export const FLAGSHIP = {
 /** Link to a service: the flagship goes to its own page. */
 export const serviceHref = (slug: string) => (slug === FLAGSHIP.slug ? FLAGSHIP.path : `/services/${slug}`);
 
-/** The three service families plus the packaged compliance programmes, in page order. */
-export const FAMILIES = [
-  {
-    key: "engineering",
-    title: "Engineering and Industrial AI",
-    intro: "For manufacturers, engineering teams, and R&D groups working with physical processes.",
-  },
-  {
-    key: "data",
-    title: "Data Engineering and Analytics",
-    intro: "For organizations whose decisions depend on numbers they cannot currently trace.",
-  },
-  {
-    key: "governance",
-    title: "AI Governance and Institutional Support",
-    intro: "For ministries, regulators, funds, programs, and companies selling into regulated markets.",
-  },
-] as const;
+/** The four service families, in page order. Page copy for each language is in src/content/copy.ts. */
+export const FAMILY_KEYS = ["analysis", "engineering", "ai", "governance"] as const;
+export type FamilyKey = (typeof FAMILY_KEYS)[number];
 
-export const PACKAGED = {
-  key: "packaged",
-  title: "Prepare your data and AI systems for regulatory requirements.",
-  intro: "We help organizations assess readiness, organize supporting evidence, and strengthen reporting processes. Each engagement defines the relevant requirements, responsibilities, and deliverables.",
+/** Where each detailed service page belongs. Services added later in Sanity fall back to their Sanity family. */
+const SERVICE_FAMILY: Record<string, FamilyKey> = {
+  "analytics-reporting": "analysis",
+  "climate-agricultural-risk-analytics": "analysis",
+  "data-engineering-migration": "engineering",
+  "calibrated-surrogate-models": "ai",
+  "industrial-ai-process-modelling": "ai",
+  "measurement-experiment-design": "ai",
 };
+export const familyOf = (s: { slug: string; family: string }): FamilyKey =>
+  SERVICE_FAMILY[s.slug] ?? (s.family === "data" ? "engineering" : s.family === "engineering" ? "ai" : "governance");
 
-/** One line under the homepage hero. */
-export const STRAPLINE = "Delivered in French and English, by the people who built it.";
-
-/** Homepage credibility line: plain text, no logos. */
-export const CREDIBILITY = [
-  "Peer-reviewed in the Journal of the Acoustical Society of America",
-  "Associate Researcher, CNRS joint research unit",
-  "Central Africa lead, Africa AI Governance Index 2026",
-  "Published methods with a reproduction script",
-];
-
-/** The two audience routes on the homepage. */
-export const DOORS = [
-  {
-    title: "For manufacturers and engineering teams",
-    text: "Evaluate designs, understand process behavior, and identify opportunities to improve performance. We develop simulation tools, predictive models, and measurement plans around your engineering objectives.",
-    label: "Explore engineering services",
-    href: "/services#engineering",
-  },
-  {
-    title: "For public institutions and development organizations",
-    text: "Strengthen data systems, evaluate programs, and establish practical AI governance. We deliver analysis and tools that support accountable decisions and can be maintained by your team.",
-    label: "Explore institutional services",
-    href: "/services#governance",
-  },
-];
+/** Services withdrawn from the catalogue. They are hidden even while they still exist in Sanity. */
+export const WITHDRAWN_SERVICES = ["packaging-compliance-data-engine"];
 
 /** "How we work" commitments. The last one is shown with emphasis. */
 export const HOW_WE_WORK = [
   "A written scope before any work starts. You know what you are getting and what you are not.",
   "Pilots of four to eight weeks, with the cost agreed with you before we start. No open-ended engagements.",
-  "A go or no-go decision at the end of the pilot, with no obligation either way.",
+  "A decision to continue, change course, or stop at the end of a pilot, with no obligation either way.",
   "We agree where data will be stored and processed before work begins. Any transfer follows the access controls and data-handling terms set for the engagement.",
-  "Every forecast reports its uncertainty. A number without a bound is not a result.",
+  "Every forecast reports its uncertainty. You can see how far to trust each number.",
   "Documentation an auditor can follow: inputs, method, assumptions, limits.",
   "You keep the code. We hand over the scripts, the environment specification and the documentation, and we will train your team to run it.",
 ];
@@ -118,26 +70,8 @@ export const HOW_WE_WORK = [
 export const METHODS_NOTE =
   "We publish our methods. If a claim on this site matters to your decision, ask us for the paper or the code behind it.";
 
-/** Homepage summary of the flagship service (the full method is on its own page). */
-export const FLAGSHIP_HOME = {
-  subtitle: "Faster simulations. Clearer uncertainty.",
-  intro:
-    "Surrogate models approximate computationally expensive simulations, helping engineers explore more design options in less time. We develop and calibrate these models, evaluate prediction errors, and document the conditions under which the results can support engineering decisions.",
-  points: [
-    "Surrogate modeling using simulation or experimental data",
-    "Prediction intervals with documented assumptions and validation",
-    "Design optimization within engineering constraints",
-    "Inverse design for specified performance targets",
-  ],
-  cta: "Explore calibrated surrogate modeling",
-};
-
-/** Short founder introduction for the homepage; full credentials live on the About page. */
-export const FOUNDER_SUMMARY =
-  "DBJ PhysIQ Technologies was founded by Dr. Daliwa Joseph Bainamndi, whose background spans physics, AI, and data science. His work brings scientific modeling, uncertainty assessment, and practical data methods to industrial and institutional challenges.";
-
 /** The main contact button label, used site-wide. */
-export const CONTACT_CTA = "Discuss your project";
+export const CONTACT_CTA = "Discuss a project";
 
 /* ───────────── Projects ───────────── */
 
@@ -152,7 +86,7 @@ export const categoryTitle = (key: string) => PROJECT_CATEGORIES.find((c) => c.k
 
 /** Shown wherever projects are listed, so nobody mistakes them for company contracts. */
 export const PROJECTS_NOTE =
-  "These projects were led or carried out by our founder, Dr. Daliwa Joseph Bainamndi, personally or through the organizations named. They were not contracts held by DBJ PhysIQ Technologies, which was registered in October 2026.";
+  "This is the professional record of our founder, Dr. Daliwa Joseph Bainamndi, who carried out the work personally or through the organizations named. These were not contracts held by DBJ PhysIQ Technologies, which was registered in October 2026.";
 
 /** Peer-reviewed papers, newest first. Dr. Bainamndi is the first author of each. */
 export const PUBLICATIONS = [
@@ -169,3 +103,24 @@ export const PUBLICATIONS = [
     doi: "10.4236/oja.2020.101001",
   },
 ];
+
+/* ───────────── Contact and profile links ───────────── */
+
+export const GITHUB_URL = "https://github.com/bdjjo";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/daliwa-joseph-bainamndi-ph-d-514006100/";
+export const ORCID_URL = "https://orcid.org/0000-0001-5674-3258";
+
+/** Files in /public/downloads. */
+export const DOWNLOADS = {
+  cvData: "/downloads/Daliwa_Bainamndi_CV_Data_Analysis_and_Engineering.pdf",
+  cvAi: "/downloads/Daliwa_Bainamndi_CV_AI_and_Machine_Learning.pdf",
+  cvGovernance: "/downloads/Daliwa_Bainamndi_CV_AI_Governance_and_Evaluation.pdf",
+  cvFr: "/downloads/Daliwa_Bainamndi_CV_FR.pdf",
+  trackRecord: "/downloads/Daliwa_Bainamndi_Track_Record.pdf",
+  profileEn: "/downloads/DBJ_PhysIQ_Company_Profile.pdf",
+  profileFr: "/downloads/DBJ_PhysIQ_Presentation_FR.pdf",
+};
+
+/** Opens an email with the subject and the questions already filled in. */
+export const mailto = (to: string, subject: string, lines: string[] = []) =>
+  `mailto:${to}?subject=${encodeURIComponent(subject)}${lines.length ? `&body=${encodeURIComponent(lines.map((l) => `${l}: `).join("\n"))}` : ""}`;

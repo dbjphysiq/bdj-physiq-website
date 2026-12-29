@@ -7,7 +7,7 @@ type State = { kind: "idle" } | { kind: "sending" } | { kind: "done" } | { kind:
 const field =
   "mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 text-[16px] text-ink outline-none transition-colors focus:border-signal focus:ring-2 focus:ring-signal/20";
 
-export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
+export function ContactForm({ fallbackEmail, topics }: { fallbackEmail: string; topics: string[] }) {
   const [state, setState] = useState<State>({ kind: "idle" });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -54,7 +54,10 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
           </select>
         </label>
       </div>
-      <label className="block text-[15px] font-medium text-ink">The decision or process you want to improve
+      <label className="block text-[15px] font-medium text-ink">Reason for writing
+        <select name="topic" defaultValue={topics[0]} className={field}>{topics.map((t) => <option key={t}>{t}</option>)}</select>
+      </label>
+      <label className="block text-[15px] font-medium text-ink">Your message
         <textarea name="message" required minLength={10} maxLength={4000} rows={6} className={field} />
       </label>
       {/* Honeypot: hidden from people, filled in by bots. */}

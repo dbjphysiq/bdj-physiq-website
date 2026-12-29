@@ -72,7 +72,7 @@ npm run import-seed
 npm run import-projects
 ```
 
-   Until at least one project is published in Sanity, the website shows the projects in `web/src/content/projects.json`. After that it shows only the ones in Sanity, so import them all before adding a new one.
+   Until at least one project is published in Sanity, the website shows the projects in `web/src/content/our-work.json`. After that it shows only the ones in Sanity, so import them all before adding a new one.
 
 5. **Publish the Studio online** for your editors:
 
