@@ -87,7 +87,7 @@ export default async function ServicePage({ params }: Props) {
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgb(42_120_214/0.35),transparent_60%)]" />
             <div className="relative">
               <p className="font-display text-xl font-semibold text-white">Start with an introductory call</p>
-              <p className="mt-2 leading-7">No obligation. Pilots are scoped and priced before work begins.</p>
+              <p className="mt-2 leading-7">No obligation. We discuss the scope and cost with you before work begins.</p>
               <div className="mt-6"><Button href="/contact" variant="accent" arrow>{s.ctaLabel ?? CONTACT_CTA}</Button></div>
             </div>
           </div>

@@ -66,6 +66,14 @@ node ../seed/make-seed.mjs    # (re)generates seed/content.ndjson from the copy 
 npm run import-seed
 ```
 
+   **Projects** are a separate import, safe to run again (it updates the same documents and leaves everything else alone):
+
+```bash
+npm run import-projects
+```
+
+   Until at least one project is published in Sanity, the website shows the projects in `web/src/content/projects.json`. After that it shows only the ones in Sanity, so import them all before adding a new one.
+
 5. **Publish the Studio online** for your editors:
 
 ```bash
@@ -242,7 +250,7 @@ The webhook is created in the **Sanity** dashboard. The matching secret lives in
 | URL | `https://dbjphysiq.com/api/revalidate` (or your `*.vercel.app` URL) |
 | Dataset | `production` |
 | Trigger on | ☑ Create ☑ Update ☑ Delete |
-| Filter | `_type in ["siteSettings", "aboutPage", "service", "post"]` |
+| Filter | `_type in ["siteSettings", "aboutPage", "service", "project", "post"]` |
 | Projection | `{"tags": [_type, _type + ":" + slug.current]}` |
 | Status | Enabled |
 | HTTP method | `POST` |

@@ -53,7 +53,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", gap: 36, fontSize: 22, color: "#c9d4e3" }}>
             <span>Peer-reviewed methods</span>
             <span style={{ color: "#4c6a91" }}>·</span>
-            <span>Fixed-price pilots</span>
+            <span>Clearly scoped pilots</span>
             <span style={{ color: "#4c6a91" }}>·</span>
             <span>dbjphysiq.com</span>
           </div>

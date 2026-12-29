@@ -26,6 +26,16 @@ export const SERVICES_QUERY = defineQuery(`*[_type == "service" && defined(slug.
 
 export const SERVICE_QUERY = defineQuery(`*[_type == "service" && defined(family) && slug.current == $slug][0]{${SERVICE_FIELDS}}`);
 
+const PROJECT_FIELDS = `
+  title, "slug": slug.current, category, client, country, period, role, summary, overview,
+  scope, outcome, featured, order,
+  "image": image{asset, alt, hotspot, crop}
+`;
+
+export const PROJECTS_QUERY = defineQuery(`*[_type == "project" && defined(slug.current)] | order(order asc){${PROJECT_FIELDS}}`);
+
+export const PROJECT_QUERY = defineQuery(`*[_type == "project" && slug.current == $slug][0]{${PROJECT_FIELDS}}`);
+
 export const POSTS_QUERY = defineQuery(`*[_type == "post" && defined(slug.current)] | order(publishedAt desc){
   title, "slug": slug.current, excerpt, publishedAt
 }`);

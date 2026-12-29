@@ -114,3 +114,9 @@
 
 :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; border-radius: 4px; }
 .on-dark :focus-visible { outline-color: var(--color-amber); }
+
+/* Projects page filter: hide the cards that do not match the checked type. No JavaScript needed. */
+.project-list:has(input[value="governance"]:checked) article:not([data-category="governance"]),
+.project-list:has(input[value="evaluation"]:checked) article:not([data-category="evaluation"]),
+.project-list:has(input[value="data"]:checked) article:not([data-category="data"]),
+.project-list:has(input[value="training"]:checked) article:not([data-category="training"]) { display: none; }

@@ -39,3 +39,10 @@ for (const p of src.posts) {
 const out = new URL("content.ndjson", here);
 fs.writeFileSync(out, docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
 console.log(`Wrote ${docs.length} documents to seed/content.ndjson`);
+
+// Projects live in their own file with fixed IDs, so importing them again updates
+// the same documents and never touches the rest of the site.
+const projects = JSON.parse(fs.readFileSync(new URL("../web/src/content/projects.json", here)));
+const projectDocs = projects.map((p) => ({ _id: `project-${p.slug}`, _type: "project", ...p, slug: slug(p.slug) }));
+fs.writeFileSync(new URL("projects.ndjson", here), projectDocs.map((d) => JSON.stringify(d)).join("\n") + "\n");
+console.log(`Wrote ${projectDocs.length} documents to seed/projects.ndjson`);

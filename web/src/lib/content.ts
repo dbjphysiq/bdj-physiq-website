@@ -1,5 +1,6 @@
 import "server-only";
 import type { PortableTextBlock } from "next-sanity";
+import projectSeed from "@/content/projects.json";
 import seed from "@/content/seed-content.json";
 import { sanityFetch } from "@/sanity/fetch";
 import { isSanityConfigured } from "@/sanity/env";
@@ -7,6 +8,8 @@ import {
   ABOUT_QUERY,
   POST_QUERY,
   POSTS_QUERY,
+  PROJECT_QUERY,
+  PROJECTS_QUERY,
   SERVICE_QUERY,
   SERVICES_QUERY,
   SITE_SETTINGS_QUERY,
@@ -83,6 +86,24 @@ export type AboutPage = {
   outlook?: TitleText[];
 };
 
+export type ProjectCategory = "governance" | "evaluation" | "data" | "training";
+export type Project = {
+  title: string;
+  slug: string;
+  category: ProjectCategory;
+  client: string;
+  country: string;
+  period: string;
+  role: string;
+  summary: string;
+  overview: string;
+  scope?: string[];
+  outcome?: string | null;
+  featured?: boolean;
+  order: number;
+  image?: SanityImage | null;
+};
+
 export type PostSummary = { title: string; slug: string; excerpt?: string; publishedAt?: string };
 export type Post = PostSummary & {
   // Sanity returns Portable Text; the offline fallback uses plain paragraphs.
@@ -97,6 +118,8 @@ export const tags = {
   about: "aboutPage",
   services: "service",
   service: (slug: string) => `service:${slug}`,
+  projects: "project",
+  project: (slug: string) => `project:${slug}`,
   posts: "post",
   post: (slug: string) => `post:${slug}`,
 };
@@ -108,6 +131,7 @@ const fallback = seed as unknown as {
   services: Service[];
   posts: Post[];
 };
+const fallbackProjects = projectSeed as unknown as Project[];
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   const data = await sanityFetch<SiteSettings>({ query: SITE_SETTINGS_QUERY, tags: [tags.settings] });
@@ -116,7 +140,13 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
 export async function getAbout(): Promise<AboutPage> {
   const data = await sanityFetch<AboutPage>({ query: ABOUT_QUERY, tags: [tags.about] });
-  return data ?? fallback.aboutPage;
+  const about = data ?? fallback.aboutPage;
+  // Dr. Bainamndi is the first author of the 2026 paper. An older version of the
+  // text in Sanity says "Co-author"; correct it here so the site is right either way.
+  return {
+    ...about,
+    founderCredentials: about.founderCredentials?.map((c) => c.replace(/^Co-author\b/, "Author")),
+  };
 }
 
 export async function getServices(): Promise<Service[]> {
@@ -135,6 +165,23 @@ export async function getService(slug: string): Promise<Service | null> {
   // (unless the dataset has no services yet).
   if (isSanityConfigured && (await getServices()) !== fallback.services) return null;
   return fallback.services.find((s) => s.slug === slug) ?? null;
+}
+
+/** Projects come from Sanity once at least one is published there, and from projects.json until then. */
+export async function getProjects(): Promise<Project[]> {
+  const data = await sanityFetch<Project[]>({ query: PROJECTS_QUERY, tags: [tags.projects] });
+  return data && data.length ? data : fallbackProjects;
+}
+
+export async function getProject(slug: string): Promise<Project | null> {
+  const data = await sanityFetch<Project>({
+    query: PROJECT_QUERY,
+    params: { slug },
+    tags: [tags.projects, tags.project(slug)],
+  });
+  if (data) return data;
+  if (isSanityConfigured && (await getProjects()) !== fallbackProjects) return null;
+  return fallbackProjects.find((p) => p.slug === slug) ?? null;
 }
 
 export async function getPosts(): Promise<PostSummary[]> {

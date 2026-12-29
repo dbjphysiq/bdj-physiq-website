@@ -3,5 +3,6 @@ import { siteSettings } from "./siteSettings";
 import { aboutPage } from "./aboutPage";
 import { service } from "./service";
 import { post } from "./post";
+import { project } from "./project";
 
-export const schemaTypes = [siteSettings, aboutPage, service, post, link, titleText, stat, source];
+export const schemaTypes = [siteSettings, aboutPage, service, project, post, link, titleText, stat, source];

@@ -4,6 +4,7 @@ import { Container } from "./Container";
 
 const nav = [
   { href: "/services", label: "Services" },
+  { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },

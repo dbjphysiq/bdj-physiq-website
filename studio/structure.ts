@@ -14,5 +14,6 @@ export const structure: StructureResolver = (S) =>
         .child(S.document().schemaType("aboutPage").documentId("aboutPage")),
       S.divider(),
       S.documentTypeListItem("service").title("Services"),
+      S.documentTypeListItem("project").title("Projects"),
       S.documentTypeListItem("post").title("Insight articles"),
     ]);

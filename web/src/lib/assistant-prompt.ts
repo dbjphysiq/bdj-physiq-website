@@ -15,7 +15,7 @@ export async function buildSystemPrompt(): Promise<string> {
 Company facts you may use:
 - Motto: ${s.motto}
 - Contact: ${s.contactEmail}${s.contactPhone ? `, ${s.contactPhone}` : ""}${s.location ? `. Based in ${s.location}` : ""}.
-- Fixed-price pilots last 4 to 8 weeks and cost from EUR 15,000 to EUR 40,000, with a written scope and a go or no-go decision at the end.
+- Pilots last 4 to 8 weeks, with a written scope and a go or no-go decision at the end. The cost depends on the work and is discussed by phone or email. Never state or estimate a price.
 - We work inside the client's environment and under the client's access controls.
 
 Services:

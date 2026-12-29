@@ -27,6 +27,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <nav aria-label="Footer: company" className="text-[15px]">
           <p className="text-[17px] font-semibold text-white">Company</p>
           <ul className="mt-5 space-y-3">
+            <li><Link href="/projects" className="hover:text-white">Projects</Link></li>
             <li><Link href="/about" className="hover:text-white">About and method</Link></li>
             <li><Link href="/about#founder" className="hover:text-white">Founder</Link></li>
             <li><Link href="/insights" className="hover:text-white">Insights</Link></li>

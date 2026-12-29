@@ -3,17 +3,19 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { FounderPortrait } from "@/components/FounderPortrait";
+import { ProjectCard } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
 import { ServiceCard } from "@/components/ServiceCard";
 import { UncertaintyChart } from "@/components/UncertaintyChart";
 import { WaveField } from "@/components/WaveField";
-import { getAbout, getServices, getSiteSettings } from "@/lib/content";
+import { getAbout, getProjects, getServices, getSiteSettings } from "@/lib/content";
 import { CONTACT_CTA, CREDIBILITY, DOORS, FAMILIES, FLAGSHIP, FLAGSHIP_HOME, FOUNDER_SUMMARY, PACKAGED, PAPER, PILOT, STRAPLINE, serviceHref } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
-  const [s, services, about] = await Promise.all([getSiteSettings(), getServices(), getAbout()]);
+  const [s, services, about, projects] = await Promise.all([getSiteSettings(), getServices(), getAbout(), getProjects()]);
+  const featured = projects.filter((p) => p.featured).slice(0, 3);
   const flagship = services.find((x) => x.slug === FLAGSHIP.slug);
   const packaged = services.filter((x) => x.family === "packaged");
 
@@ -124,8 +126,21 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      {/* ───────────── Selected projects ───────────── */}
+      {featured.length > 0 && (
+        <Section border={false} title="Projects delivered by our founder"
+          intro="A short look at work Dr. Bainamndi has delivered, personally or through the organizations named.">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {featured.map((p) => <ProjectCard key={p.slug} project={p} />)}
+          </div>
+          <div className="mt-12">
+            <Button href="/projects" variant="secondary" arrow>See all projects</Button>
+          </div>
+        </Section>
+      )}
+
       {/* ───────────── Flagship and the nine services ───────────── */}
-      <Section border={false} eyebrow={flagship?.title ?? "Calibrated surrogate models"} title={FLAGSHIP_HOME.subtitle} intro={FLAGSHIP_HOME.intro}>
+      <Section tone="paper" eyebrow={flagship?.title ?? "Calibrated surrogate models"} title={FLAGSHIP_HOME.subtitle} intro={FLAGSHIP_HOME.intro}>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <div>
             <ul className="space-y-4">
@@ -140,7 +155,7 @@ export default async function HomePage() {
               <Button href={FLAGSHIP.path} arrow>{FLAGSHIP_HOME.cta}</Button>
             </div>
           </div>
-          <div className="rounded-2xl border border-line bg-paper p-7 sm:p-9">
+          <div className="rounded-2xl border border-line bg-white p-7 sm:p-9">
             <h3 className="text-2xl font-semibold tracking-tight">Nine services in three families</h3>
             <div className="mt-6 grid gap-7 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
               {FAMILIES.map((f) => (
@@ -201,14 +216,14 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ───────────── Fixed-price pilot ───────────── */}
+      {/* ───────────── Pilot ───────────── */}
       <Section title="Start with a clearly scoped pilot."
-        intro="A pilot addresses one defined question using your data. Before work begins, we agree on the scope, deliverables, schedule, price, and evaluation criteria. At completion, you receive documented findings and a recommendation on the next step." border={false}>
+        intro="A pilot addresses one defined question using your data. Before work begins, we agree on the scope, deliverables, schedule, cost, and evaluation criteria. At completion, you receive documented findings and a recommendation on the next step." border={false}>
         <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Duration", PILOT.weeks, null],
-            ["Fixed price", PILOT.eur, PILOT.usd],
-            ["Scope", "Scope, deliverables, schedule, price, and evaluation criteria agreed before work begins", null],
+            ["Cost", PILOT.cost, null],
+            ["Scope", "Deliverables, schedule, and evaluation criteria agreed in writing before work begins", null],
             ["Decision", "A recommendation to proceed, revise the approach, or stop", null],
           ].map(([label, value, note]) => (
             <div key={label} className="bg-white p-7">
@@ -243,28 +258,6 @@ export default async function HomePage() {
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {packaged.map((svc) => <ServiceCard key={svc.slug} service={svc} bullets="none" />)}
           </div>
-        </Section>
-      )}
-
-      {/* ───────────── Why now ───────────── */}
-      {s.stats && s.stats.length > 0 && (
-        <Section eyebrow="Why this matters now" title="The cost of getting it wrong is rising." border={false}>
-          <dl className={`grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 ${s.stats.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
-            {s.stats.map((st) => (
-              <div key={st.value} className="flex flex-col bg-white p-7">
-                <dt className="font-display text-[2.6rem] font-semibold leading-none tracking-tight text-ink">{st.value}</dt>
-                <dd className="mt-4 leading-7">{st.caption}</dd>
-                {st.sourceLabel && (
-                  <dd className="mt-auto pt-5 text-[13.5px] text-muted">
-                    Source:{" "}
-                    {st.sourceUrl
-                      ? <a href={st.sourceUrl} className="underline underline-offset-2 hover:text-ink" rel="noopener" target="_blank">{st.sourceLabel}</a>
-                      : st.sourceLabel}
-                  </dd>
-                )}
-              </div>
-            ))}
-          </dl>
         </Section>
       )}
 
