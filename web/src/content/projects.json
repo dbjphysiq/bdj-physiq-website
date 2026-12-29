@@ -20,25 +20,6 @@
     "order": 1
   },
   {
-    "title": "National Artificial Intelligence Strategy 2026–2030, Chad",
-    "slug": "chad-national-ai-strategy",
-    "category": "governance",
-    "client": "Republic of Chad",
-    "country": "Chad",
-    "period": "2026, in progress",
-    "role": "Member of the consultant team",
-    "summary": "Part of the team drafting the country's national AI strategy with its review committee.",
-    "overview": "Chad is preparing a National Artificial Intelligence Strategy for 2026 to 2030. Dr. Bainamndi is a member of the multidisciplinary consultant team that drafts the text and works with the national review committee.",
-    "scope": [
-      "Combined 17 written responses from public bodies, telecom operators, a university, and civil society into one record for the committee",
-      "Compared governance and risk provisions with Togo, the Republic of the Congo, the United Kingdom, and Canada",
-      "Contributes to drafting the strategy text"
-    ],
-    "outcome": "The strategy is being finalized.",
-    "featured": false,
-    "order": 2
-  },
-  {
     "title": "Institutional audit of a university institute",
     "slug": "institutional-audit-university-institute",
     "category": "evaluation",
@@ -55,7 +36,7 @@
     ],
     "outcome": "The audit is complete. Its findings are confidential.",
     "featured": true,
-    "order": 3
+    "order": 2
   },
   {
     "title": "Strategic analysis and project documents for a national foundation",
@@ -75,7 +56,7 @@
     ],
     "outcome": "The foundation received a strategic analysis, project documents with detailed budgets, and a short report for its president.",
     "featured": false,
-    "order": 4
+    "order": 3
   },
   {
     "title": "ACOUSMAC decision-support environment",
@@ -94,26 +75,7 @@
     ],
     "outcome": "Users can test \"what if\" scenarios and trace each result back to its data.",
     "featured": false,
-    "order": 5
-  },
-  {
-    "title": "Machine learning for controlled-environment agriculture",
-    "slug": "machine-learning-controlled-environment-agriculture",
-    "category": "data",
-    "client": "AnuTM",
-    "country": "United States (remote)",
-    "period": "2022 to 2024",
-    "role": "Applied scientist",
-    "summary": "Built predictive models, data pipelines, and dashboards for a US agricultural technology company.",
-    "overview": "AnuTM, formerly Gropod, develops technology for growing plants in controlled environments. Dr. Bainamndi worked remotely on the models and data behind it.",
-    "scope": [
-      "Built predictive models for controlled-environment agriculture",
-      "Set up data pipelines and performance dashboards",
-      "Contributed technical narratives to National Science Foundation proposals"
-    ],
-    "outcome": "The company's National Science Foundation awards, to which this work contributed, totaled more than US$1.1 million.",
-    "featured": false,
-    "order": 6
+    "order": 4
   },
   {
     "title": "Agricultural early warning in the Lake Chad Basin",
@@ -132,7 +94,7 @@
     ],
     "outcome": "The failure analysis now informs our work on whether AI systems hold up where data is limited.",
     "featured": false,
-    "order": 7
+    "order": 5
   },
   {
     "title": "Tender-screening tool",
@@ -152,7 +114,7 @@
     ],
     "outcome": "The tool has handled more than 50 notices.",
     "featured": false,
-    "order": 8
+    "order": 6
   },
   {
     "title": "Sahel Feminist AI & AgriTech Labs",
@@ -171,7 +133,7 @@
     ],
     "outcome": "180 girls and young women were trained across the three towns.",
     "featured": true,
-    "order": 9
+    "order": 7
   },
   {
     "title": "Youth leadership projects funded by the US Department of State",
@@ -189,7 +151,7 @@
       "Managed projects from design through delivery and donor reporting"
     ],
     "featured": false,
-    "order": 10
+    "order": 8
   },
   {
     "title": "Food and nutrition security in West Africa",
@@ -207,6 +169,6 @@
       "Wrote recommendations for development organizations"
     ],
     "featured": false,
-    "order": 11
+    "order": 9
   }
 ]
